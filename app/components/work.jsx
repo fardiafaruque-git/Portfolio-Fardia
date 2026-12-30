@@ -4,7 +4,7 @@ import { workData, assets } from '@/assets/assets'
 const work = () => {
     return (
         <div id='work' className='w-full px-[12%] py-20 scroll-mt-20'>
-            <h3 className='text-center  text-5xl'>My Latest Work</h3>
+            <h3 className='text-center  text-5xl'>Personal & Academic Projects</h3>
             <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 my-10'>
                 {workData.map((project, index) => (
                     <div key={index} className='aspect-square bg-no-repeat bg-center 

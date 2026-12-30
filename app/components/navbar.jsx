@@ -1,83 +1,188 @@
-import React, { useEffect, useRef,useState } from "react";
+"use client";
 
-import { assets } from '@/assets/assets'
-import Image from 'next/image'
-const navbar = () => {
-    const [isScroll, setIsScroll] = useState(false)
-    const sidemenuRef = useRef();
-    const openMenu = () => {
-        sidemenuRef.current.style.transform = 'translateX(0)';
-    }
+import React, { useEffect, useState } from "react";
+import { assets } from "@/assets/assets";
+import Image from "next/image";
 
-    const closeMenu = () => {
-        sidemenuRef.current.style.transform = 'translateX(100%)';
-    }
-    useEffect(() => {
-        window.addEventListener('scroll',() => {
-            if(scrollY>50){
-                setIsScroll(true)
-            }
-            else
-            {
-                setIsScroll(false)
-            }
-    }) 
-    }, [])
+const Navbar = () => {
+  const [isScroll, setIsScroll] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScroll(window.scrollY > 50);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
+  const navLinks = [
+    { name: "Home", href: "#top" },
+    { name: "About Me", href: "#about" },
+    { name: "Experience", href: "#experience" },
+    { name: "Projects", href: "#work" },
+    { name: "Contact", href: "#contact" },
+  ];
+
+  const closeMenu = () => setMenuOpen(false);
+
   return (
     <>
-      <nav className={`w-full fixed px-5 lg:px-8 xl:px-[8%] py-4
-      flex items-center justify-between z-50 ${isScroll ? "bg-white bg-opacity-50 backdrop-blur-lg shadow-sm": ""}`} >
-        <div className='fixed top-0 right-0 w-11/12 -z-10 
-        translate-y-[-100%]'>
-            <Image src={assets.header_bg_color} alt="" className='w-full'/>
-        </div>
-        <a href="#" >
-            <Image src={assets.logo} alt="" className='w-28 cursor-pointer 
-            mr-14'/>
-        </a>
-        <ul className=' hidden md:flex items-center gap-10 lg:gap-8 
-        rounded-full px-12 py-3'>
-            <li><a href="#top">Home</a></li>
-            <li><a href="#about">About Me</a></li>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#work">My Work</a></li>
-            <li><a href="#contact">Contact Me</a></li>
-        </ul>
-        
-        <div>
-            <a href="https://www.linkedin.com/in/fardia-faruque-83a9521b0" className=' hidden lg:flex 
-            items-center ml-4 gap-3 rounded-full px-10 py-2.5 border border-gray-500'> LinkedIn <Image src={assets.arrow_icon}
-             alt="" className='w-3' /> </a>
+      <nav
+        className={`fixed top-0 left-0 w-full z-50 px-5 lg:px-8 xl:px-[8%]
+        py-4 transition-all duration-300 ${
+          isScroll
+            ? "bg-white/90 backdrop-blur-lg shadow-sm border-b border-gray-100"
+            : "bg-white"
+        }`}
+      >
+        <div className="flex items-center justify-between">
 
-             <button className='block md:hidden ml-4' onClick={openMenu}>
-                <Image src={assets.menu_black} alt="" className='w-6'/>
-            </button>
-        </div>
+          {/* Logo */}
+          <a href="#top" onClick={closeMenu}>
+            <Image
+              src={assets.logo}
+              alt="Fardia Faruque"
+              className="w-28 cursor-pointer mr-8"
+            />
+          </a>
 
+          {/* Desktop Navigation */}
+          <ul className="hidden lg:flex items-center gap-8 text-[15px] text-gray-700 font-medium">
+            {navLinks.map((link) => (
+              <li key={link.name}>
+                <a
+                  href={link.href}
+                  className="relative hover:text-blue-600 transition-colors duration-300
+                  after:absolute after:left-0 after:-bottom-1 after:w-0
+                  after:h-[2px] after:bg-blue-600 after:transition-all
+                  after:duration-300 hover:after:w-full"
+                >
+                  {link.name}
+                </a>
+              </li>
+            ))}
+          </ul>
 
+          {/* Social Buttons */}
+          <div className="hidden lg:flex items-center gap-3">
 
-        {/* mobile menu */}
-                <ul
-            ref={sidemenuRef}
-            className='flex md:hidden flex-col gap-6 px-10 py-20 fixed top-0 right-0 bottom-0
-            bg-rose-50 w-64 h-screen z-50 transition-transform duration-500'
-            style={{ transform: 'translateX(100%)' }}  // start hidden
+            <a
+              href="https://github.com/fardiafaruque-git"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 px-5 py-2.5 rounded-full
+              border border-gray-300 text-gray-800 text-sm font-medium
+              hover:bg-gray-100 transition-all duration-300"
             >
-            <div className='absolute top-6 right-6' onClick={closeMenu}>
-                <Image src={assets.close_black} alt="close" className='w-5 cursor-pointer' />
-            </div>
+              GitHub ↗
+            </a>
 
-            <li><a onClick={closeMenu} href="#top">Home</a></li>
-            <li><a onClick={closeMenu} href="#about">About Me</a></li>
-            <li><a onClick={closeMenu} href="#services">Services</a></li>
-            <li><a onClick={closeMenu} href="#work">My Work</a></li>
-            <li><a onClick={closeMenu} href="#contact">Contact Me</a></li>
-            </ul>
+            <a
+              href="https://www.linkedin.com/in/fardia-faruque-83a9521b0"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 px-6 py-2.5 rounded-full
+              bg-gray-900 text-white text-sm font-medium
+              hover:bg-blue-600 transition-all duration-300"
+            >
+              Let's Connect ↗
+            </a>
 
+          </div>
 
+          {/* Mobile Menu Button */}
+          <button
+            className="block lg:hidden"
+            onClick={() => setMenuOpen(true)}
+            aria-label="Open menu"
+          >
+            <Image
+              src={assets.menu_black}
+              alt="Menu"
+              className="w-6"
+            />
+          </button>
+
+        </div>
       </nav>
-    </>
-  )
-}
 
-export default navbar
+      {/* Mobile Overlay */}
+      <div
+        onClick={closeMenu}
+        className={`fixed inset-0 bg-black/30 z-[60] transition-opacity duration-300
+        lg:hidden ${
+          menuOpen
+            ? "opacity-100 visible"
+            : "opacity-0 invisible pointer-events-none"
+        }`}
+      />
+
+      {/* Mobile Sidebar */}
+      <div
+        className={`fixed top-0 right-0 bottom-0 w-72 h-screen
+        bg-white z-[70] shadow-2xl lg:hidden
+        transition-transform duration-300 ease-in-out
+        ${menuOpen ? "translate-x-0" : "translate-x-full"}`}
+      >
+
+        {/* Close Button */}
+        <div className="flex justify-end p-6">
+          <button onClick={closeMenu} aria-label="Close menu">
+            <Image
+              src={assets.close_black}
+              alt="Close"
+              className="w-5 cursor-pointer"
+            />
+          </button>
+        </div>
+
+        {/* Mobile Links */}
+        <ul className="flex flex-col gap-7 px-10 py-8 text-gray-700 font-medium">
+
+          {navLinks.map((link) => (
+            <li key={link.name}>
+              <a
+                href={link.href}
+                onClick={closeMenu}
+                className="hover:text-blue-600 transition-colors duration-300"
+              >
+                {link.name}
+              </a>
+            </li>
+          ))}
+
+          <li className="border-t border-gray-200 pt-6">
+            <a
+              href="https://www.linkedin.com/in/fardia-faruque-83a9521b0"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-blue-700"
+            >
+              LinkedIn ↗
+            </a>
+          </li>
+
+          <li>
+            <a
+              href="https://github.com/fardiafaruque-git"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-gray-800"
+            >
+              GitHub ↗
+            </a>
+          </li>
+
+        </ul>
+      </div>
+    </>
+  );
+};
+
+export default Navbar;

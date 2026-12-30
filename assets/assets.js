@@ -1,4 +1,4 @@
-import user_image from './user-image.jpg';
+import user_image from './user-image.png';
 import code_icon from './code-icon.png';
 import code_icon_dark from './code-icon-dark.png';
 import edu_icon from './edu-icon.png';
@@ -35,7 +35,10 @@ import right_arrow from './right-arrow.png';
 import send_icon from './send-icon.png';
 import right_arrow_bold from './right-arrow-bold.png';
 import right_arrow_bold_dark from './right-arrow-bold-dark.png';
-
+import frontend from './frontend.png';
+import backend from './backend.png';
+import tools from './tools.png';
+import aiml from './ai-ml.png';
 
 export const assets = {
     user_image,
@@ -74,7 +77,11 @@ export const assets = {
     right_arrow,
     send_icon,
     right_arrow_bold,
-    right_arrow_bold_dark
+    right_arrow_bold_dark,
+    frontend,
+    backend,
+    tools,
+    aiml
 };
 
 export const workData = [
@@ -112,12 +119,75 @@ export const serviceData = [
 ]
 
 export const infoList = [
-    { icon: assets.code_icon, iconDark: assets.code_icon_dark, title: 'Languages', description: 'Python, C, C++, Java, HTML, CSS, Tailwind CSS, JavaScript, PHP, SQL' },
-    { icon: assets.project_icon, iconDark: assets.project_icon_dark, title: 'Frameworks', description: 'Reactjs, Nextjs, Flutter, Android SDK, OpenCV, YOLO (v5/v8), CRAFT, TensorFlow, PyTorch' },
+    { icon: assets.code_icon, iconDark: assets.code_icon_dark, title: 'Languages', description: 'Python, C, C++, JavaScript, PHP' },
+    { icon: assets.backend, iconDark: assets.backend, title: 'Backend', description: 'Odoo, FastAPI, PostgreSQL, MySQL' },
+    { icon: assets.frontend, iconDark: assets.frontend, title: 'Frontend', description: 'React.js, Next.js, HTML, CSS, Tailwind CSS' },
+    { icon: assets.aiml, iconDark: assets.aiml, title: 'AI/ML', description: 'OpenCV, YOLO (v5/v8), CRAFT, TensorFlow, PyTorch' },
+    { icon: assets.tools, iconDark: assets.tools, title: 'Tools', description: 'VS Code, Docker, Git, Linux, Virtual Machine (VM)' },
     { icon: assets.edu_icon, iconDark: assets.edu_icon_dark, title: 'Education', description: 'B.Sc. in Computer Science and Engineering, Chittagong University of Engineering and Technology (CUET)' }
     
 ];
 
-export const toolsData = [
-    assets.vscode, assets.figma, assets.git
+export const experienceData = [
+  {
+    title: "Tirzok DMS",
+    category: "Distribution Management System",
+    description:
+      "Worked on an Odoo-based distribution management system connecting distributors, sales representatives, dealers, and retailers.",
+    contributions: [
+      "Developed dynamic and customized business reports.",
+      "Implemented Profit & Loss and Cash Flow reports.",
+      "Worked on custom report preview and reporting functionalities.",
+    ],
+    tech: ["Python", "Odoo", "JavaScript", "PostgreSQL"],
+  },
+  {
+    title: "Construction ERP",
+    category: "Construction Management System",
+    description:
+      "Contributed to an ERP solution for construction project management, integrated with a React frontend.",
+    contributions: [
+      "Developed BOQ-related reports with Excel export functionality.",
+      "Implemented project progress tracking and project sequence features.",
+      "Developed APIs to integrate project and sub-project data with React.",
+      "Worked on JWT-based authentication.",
+    ],
+    tech: ["Python", "Odoo", "React", "JWT", "PostgreSQL"],
+  },
+  {
+    title: "Philex ERP",
+    category: "Enterprise Resource Planning",
+    description:
+      "Worked on ERP reporting functionalities and sales-related business operations.",
+    contributions: [
+      "Developed and customized business reports.",
+      "Worked on sales module functionalities.",
+      "Improved reporting and business workflow operations.",
+    ],
+    tech: ["Python", "Odoo", "PostgreSQL"],
+  },
+  {
+    title: "Real Estate ERP",
+    category: "Real Estate Management System",
+    description:
+      "Contributed to real estate ERP functionalities focused on installment management and financial operations.",
+    contributions: [
+      "Implemented installment recalculation functionalities.",
+      "Worked on refund management and related business logic.",
+      "Developed financial reports and customized UI components.",
+    ],
+    tech: ["Python", "Odoo", "JavaScript", "PostgreSQL"],
+  },
+  {
+    title: "REDX Courier Integration",
+    category: "Custom Odoo Integration Module",
+    description:
+      "Developed a custom Odoo module to integrate REDX courier services into ERP operations.",
+    contributions: [
+      "Implemented shipment creation functionality.",
+      "Integrated delivery tracking.",
+      "Developed area synchronization functionality.",
+    ],
+    tech: ["Python", "Odoo", "REST API", "PostgreSQL"],
+  },
 ];
